@@ -10,6 +10,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
+      - name: Configure swap headroom on runner
+        run: |
+          free -h
+          sudo fallocate -l 12G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+
       - name: Checkout immutable Proof Commit A (f092611c57d130719d4a413f026fa940ae7f6f64)
         uses: actions/checkout@v4
         with:
@@ -35,10 +44,14 @@ jobs:
       - name: Run --trust=0, leanchecker, and axiom audit on Commit A
         run: |
           for f in JSP000898/Defs.lean JSP000898/SignSum.lean JSP000898/RingClassGroup.lean JSP000898/HeckeDivergence.lean JSP000898/SmoothCount.lean JSP000898/Main.lean JSP000898.lean verification/SemanticBridge.lean; do
+            echo "=== --trust=0 check: $f ==="
             lake env lean --trust=0 -DwarningAsError=true "$f"
           done
+          echo "=== leanchecker: JSP000898 ==="
           lake env leanchecker JSP000898
+          echo "=== leanchecker: verification.SemanticBridge ==="
           lake env leanchecker verification.SemanticBridge
+          echo "=== #print axioms ==="
           lake env lean --stdin <<'EOF'
           import JSP000898
           import verification.SemanticBridge
