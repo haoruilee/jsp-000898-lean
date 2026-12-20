@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: 'JSP-000898: Lean 4 Formalization of Erdős Problem #1081 (Odoni 1981)'
+  description: 'Complete, unconditional Lean 4 formalization of Erdős Problem #1081 (JSP-000898, Odoni
+    1981): there is no c > 0 such that A(x) ~ c * x / sqrt(log x), where A(x) counts positive integers
+    n <= x expressible as a sum of two positive squarefull (powerful) numbers. Proved via odd-order
+    adelic ring class groups of Q(sqrt(-p)) (p == 3 mod 8, p >= 11), a discrete Fourier sign-sum lemma,
+    Tate''s Thesis nonvanishing at s = 1, Siegel-Walfisz and Siegel''s lower bound on L(1, chi_p),
+    Rankin''s trick, and Bonferroni inclusion-exclusion.'
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N37
+  - 11R42
+  - 11P05
+  - 68V20
+sources:
+- title: A problem of Erdős on sums of two squarefull numbers
+  authors:
+  - R. W. K. Odoni
+  type: paper
+  location: https://doi.org/10.4064/aa-39-2-145-162
+  relationship: formalizes
+  note: Acta Arithmetica 39 (1981), 145-162; original disproof of Erdős Problem #1081.
+- title: Problems and results on consecutive integers
+  authors:
+  - Paul Erdős
+  type: paper
+  location: https://www.erdosproblems.com/1081
+  relationship: background
+  note: Publ. Math. Debrecen 23 (1976), 271-282; problem statement and FormalConjectures reference.
+- title: OpenAI Math Lean 4 Library
+  authors:
+  - OpenAI
+  type: repository
+  location: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
+  relationship: background
+  note: Minimal 99-file unmodified Apache-2.0 OAI.* transitive slice (Tate's Thesis Hecke L-function
+    continuation/nonvanishing, Siegel-Walfisz, and Siegel's quadratic L(1, chi) lower bound).
+status:
+  scope: Complete Lean 4 proof of Erdős Problem #1081 matching FormalConjectures/ErdosProblems/1081.lean
+    and FormalConjecturesForMathlib/Data/Nat/Full.lean verbatim, plus a pure-Mathlib semantic bridge.
+  proof_commit: f092611c57d130719d4a413f026fa940ae7f6f64
+  toolchain: leanprover/lean4:v4.34.1
+  target_theorems:
+  - Erdos1081.erdos_1081
+  - Erdos1081.isSumOfTwoSquarefull_two
+  - JSP000898.erdos_1081
+  - JSP000898Audit.ambient_erdos_1081_pure_mathlib
+  - JSP000898Audit.ambient_isSumOfTwoSquarefull_two
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: Directed, reviewed, and verified by @haoruilee; all target and bridge theorems are
+      kernel-checked with zero sorry, zero custom axioms, and zero native_decide.
+review:
+  status: Pre-submission mechanical verification completed (lean-verify audit.py, --trust=0, leanchecker,
+    standard axioms only); independent maintainer review pending.

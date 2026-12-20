@@ -1,0 +1,50 @@
+name: Verify Proof Commit A (f092611c57d1)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-commit-a:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout immutable Proof Commit A (f092611c57d130719d4a413f026fa940ae7f6f64)
+        uses: actions/checkout@v4
+        with:
+          ref: f092611c57d130719d4a413f026fa940ae7f6f64
+
+      - name: Verify exact Commit A SHA
+        run: |
+          test "$(git rev-parse HEAD)" = "f092611c57d130719d4a413f026fa940ae7f6f64"
+          git status --short
+
+      - name: Install elan and pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" show
+
+      - name: Hydrate Mathlib cache and build clean from source
+        run: |
+          lake exe cache get
+          lake build
+          lake build +verification.SemanticBridge
+
+      - name: Run --trust=0, leanchecker, and axiom audit on Commit A
+        run: |
+          for f in JSP000898/Defs.lean JSP000898/SignSum.lean JSP000898/RingClassGroup.lean JSP000898/HeckeDivergence.lean JSP000898/SmoothCount.lean JSP000898/Main.lean JSP000898.lean verification/SemanticBridge.lean; do
+            lake env lean --trust=0 -DwarningAsError=true "$f"
+          done
+          lake env leanchecker JSP000898
+          lake env leanchecker verification.SemanticBridge
+          lake env lean --stdin <<'EOF'
+          import JSP000898
+          import verification.SemanticBridge
+          #print axioms Erdos1081.erdos_1081
+          #print axioms Erdos1081.isSumOfTwoSquarefull_two
+          #print axioms JSP000898.erdos_1081
+          #print axioms JSP000898Audit.ambient_erdos_1081_pure_mathlib
+          #print axioms JSP000898Audit.ambient_isSumOfTwoSquarefull_two
+          EOF
