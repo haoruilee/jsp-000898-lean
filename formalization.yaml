@@ -27,7 +27,7 @@ sources:
   type: paper
   location: https://doi.org/10.4064/aa-39-2-145-162
   relationship: formalizes
-  note: Acta Arithmetica 39 (1981), 145-162; original disproof of Erdős Problem #1081.
+  note: 'Acta Arithmetica 39 (1981), 145-162; original disproof of Erdős Problem #1081.'
 - title: Problems and results on consecutive integers
   authors:
   - Paul Erdős
@@ -44,8 +44,8 @@ sources:
   note: Minimal 99-file unmodified Apache-2.0 OAI.* transitive slice (Tate's Thesis Hecke L-function
     continuation/nonvanishing, Siegel-Walfisz, and Siegel's quadratic L(1, chi) lower bound).
 status:
-  scope: Complete Lean 4 proof of Erdős Problem #1081 matching FormalConjectures/ErdosProblems/1081.lean
-    and FormalConjecturesForMathlib/Data/Nat/Full.lean verbatim, plus a pure-Mathlib semantic bridge.
+  scope: 'Complete Lean 4 proof of Erdős Problem #1081 matching FormalConjectures/ErdosProblems/1081.lean
+    and FormalConjecturesForMathlib/Data/Nat/Full.lean verbatim, plus a pure-Mathlib semantic bridge.'
   proof_commit: f092611c57d130719d4a413f026fa940ae7f6f64
   toolchain: leanprover/lean4:v4.34.1
   target_theorems:
