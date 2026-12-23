@@ -1,10 +1,15 @@
-import JSP000898.Defs
-import OAI.NumberTheory.Transcendence.Arith.Adele.Ideal
-import OAI.NumberTheory.Transcendence.Arith.CFT.Hecke
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Sylow
+module
+
+public import JSP000898.Defs
+public import OAI.NumberTheory.Transcendence.Arith.Adele.Ideal
+import all OAI.NumberTheory.Transcendence.Arith.Adele.Ideal
+public import OAI.NumberTheory.Transcendence.Arith.CFT.Hecke
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.Sylow
+import all Mathlib.RingTheory.ClassGroup.Basic
+
 
 /-!
 # Ring class group of `ℤ[p√(-p)]` for primes `p ≡ 3 (mod 8)`, `p ≥ 11`
@@ -17,6 +22,8 @@ For every prime `p` with `p % 8 = 3` and `11 ≤ p`, this module constructs:
 * the Hecke character lift `toHecke`,
 * the norm-extraction theorem `isSumOfTwoSquarefull_of_sign_prod_eq_one`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -185,7 +192,7 @@ lemma sqP_ne_zero (P : GoodPrime) : sqP P ≠ 0 := by
 
 /-! ### Rational coordinates and Galois conjugation -/
 
-private def fin2Equiv (P : GoodPrime) : Fin (quadPowerBasis P).dim ≃ Fin 2 :=
+def fin2Equiv (P : GoodPrime) : Fin (quadPowerBasis P).dim ≃ Fin 2 :=
   finCongr (quadPowerBasis_dim P)
 
 /-- The `ℚ`-basis `{1, √(-p)}` of `QuadField P`. -/
@@ -913,7 +920,7 @@ lemma placeP_ne_placeTwo (P : GoodPrime) : placeP P ≠ placeTwo P := by
 
 /-! ### Split places above `q ∈ Sp P.p` and classification of degree-1 places -/
 
-private lemma exists_sqrt_neg_p {P : GoodPrime} {q : ℕ} (hq : q ∈ Sp P.p) :
+lemma exists_sqrt_neg_p {P : GoodPrime} {q : ℕ} (hq : q ∈ Sp P.p) :
     ∃ r : ℤ, (q : ℤ) ∣ r ^ 2 + (P.p : ℤ) := by
   rcases hq with ⟨hq_prime, _, _, hleg⟩
   have : Fact q.Prime := ⟨hq_prime⟩
@@ -935,14 +942,14 @@ private lemma exists_sqrt_neg_p {P : GoodPrime} {q : ℕ} (hq : q ∈ Sp P.p) :
   have ht' : t ^ 2 = -(P.p : ZMod q) := by rw [sq, ← ht]
   rw [ht', neg_add_cancel]
 
-private def splitRoot (P : GoodPrime) {q : ℕ} (hq : q ∈ Sp P.p) : ℤ :=
+def splitRoot (P : GoodPrime) {q : ℕ} (hq : q ∈ Sp P.p) : ℤ :=
   (exists_sqrt_neg_p hq).choose
 
-private lemma splitRoot_spec (P : GoodPrime) {q : ℕ} (hq : q ∈ Sp P.p) :
+lemma splitRoot_spec (P : GoodPrime) {q : ℕ} (hq : q ∈ Sp P.p) :
     (q : ℤ) ∣ (splitRoot P hq) ^ 2 + (P.p : ℤ) :=
   (exists_sqrt_neg_p hq).choose_spec
 
-private lemma splitRoot_zmod_sq (P : GoodPrime) {q : ℕ} (hq : q ∈ Sp P.p) :
+lemma splitRoot_zmod_sq (P : GoodPrime) {q : ℕ} (hq : q ∈ Sp P.p) :
     ((splitRoot P hq : ZMod q)) ^ 2 = -(P.p : ZMod q) := by
   have hd := (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mpr (splitRoot_spec P hq)
   push_cast at hd
@@ -950,7 +957,7 @@ private lemma splitRoot_zmod_sq (P : GoodPrime) {q : ℕ} (hq : q ∈ Sp P.p) :
 
 /-- Construct a ring homomorphism `𝓞 (QuadField P) →+* ZMod q` sending `√(-p) ↦ s`
 when `s^2 = -p` in `ZMod q` and `q` is an odd prime. -/
-private def mkSplitHom (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
+def mkSplitHom (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
     (s : ZMod q) (hs : s ^ 2 = -(P.p : ZMod q)) :
     𝓞 (QuadField P) →+* ZMod q := by
   haveI : Fact q.Prime := ⟨hq_prime⟩
@@ -1021,7 +1028,7 @@ private def mkSplitHom (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q �
         push_cast
         linear_combination -(n₁ : ZMod q) * (n₂ : ZMod q) * hw }
 
-private lemma mkSplitHom_eval (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
+lemma mkSplitHom_eval (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
     (s : ZMod q) (hs : s ^ 2 = -(P.p : ZMod q)) (m n : ℤ) :
     mkSplitHom P hq_prime hq2 s hs
       ((m : 𝓞 (QuadField P)) + (n : 𝓞 (QuadField P)) * omegaO P) =
@@ -1033,7 +1040,7 @@ private lemma mkSplitHom_eval (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq
   exact congrArg₂ (fun a b : ℤ => (a : ZMod q) + (b : ZMod q) * ((1 + s) * (2 : ZMod q)⁻¹))
     hm.symm hn.symm
 
-private lemma mkSplitHom_sqPO (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
+lemma mkSplitHom_sqPO (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
     (s : ZMod q) (hs : s ^ 2 = -(P.p : ZMod q)) :
     mkSplitHom P hq_prime hq2 s hs (sqPO P) = s := by
   have : Fact q.Prime := ⟨hq_prime⟩
@@ -1054,7 +1061,7 @@ private lemma mkSplitHom_sqPO (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq
   rw [h22]
   ring
 
-private lemma mkSplitHom_surjective (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
+lemma mkSplitHom_surjective (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
     (s : ZMod q) (hs : s ^ 2 = -(P.p : ZMod q)) :
     Function.Surjective (mkSplitHom P hq_prime hq2 s hs) := by
   have : NeZero q := ⟨hq_prime.ne_zero⟩
@@ -1062,7 +1069,7 @@ private lemma mkSplitHom_surjective (P : GoodPrime) {q : ℕ} (hq_prime : q.Prim
   refine ⟨(z.val : 𝓞 (QuadField P)), ?_⟩
   rw [map_natCast, ZMod.natCast_zmod_val]
 
-private def mkSplitPlace (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
+def mkSplitPlace (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
     (s : ZMod q) (hs : s ^ 2 = -(P.p : ZMod q)) : FinPlace (QuadField P) := by
   haveI : Fact q.Prime := ⟨hq_prime⟩
   let φ := mkSplitHom P hq_prime hq2 s hs
@@ -1077,7 +1084,7 @@ private def mkSplitPlace (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q
   rw [hbot, Ideal.mem_bot] at hqmem
   exact (Nat.cast_ne_zero.mpr hq_prime.ne_zero) hqmem
 
-private lemma mkSplitPlace_absNorm (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
+lemma mkSplitPlace_absNorm (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
     (s : ZMod q) (hs : s ^ 2 = -(P.p : ZMod q)) :
     (mkSplitPlace P hq_prime hq2 s hs).asIdeal.absNorm = q := by
   have : Fact q.Prime := ⟨hq_prime⟩
@@ -1088,7 +1095,7 @@ private lemma mkSplitPlace_absNorm (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime
   change Nat.card (𝓞 (QuadField P) ⧸ (mkSplitPlace P hq_prime hq2 s hs).asIdeal) = q
   rw [Nat.card_congr heq.toEquiv, Nat.card_zmod]
 
-private lemma mkSplitPlace_resPrime (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
+lemma mkSplitPlace_resPrime (P : GoodPrime) {q : ℕ} (hq_prime : q.Prime) (hq2 : q ≠ 2)
     (s : ZMod q) (hs : s ^ 2 = -(P.p : ZMod q)) :
     (mkSplitPlace P hq_prime hq2 s hs).resPrime.val = q := by
   rw [← (mkSplitPlace P hq_prime hq2 s hs).prime_mem_iff q hq_prime]
@@ -2417,7 +2424,7 @@ theorem odd_card_ringClassGroup (P : GoodPrime) : Odd (Fintype.card (RingClassGr
 
 /-! ### Hecke character lift -/
 
-private lemma mem_qbar_of_pow_eq_one {z : ℂ} {n : ℕ} (hn : 0 < n) (hz : z ^ n = 1) :
+lemma mem_qbar_of_pow_eq_one {z : ℂ} {n : ℕ} (hn : 0 < n) (hz : z ^ n = 1) :
     z ∈ qbar := by
   have hint : IsIntegral ℚ z := by
     refine ⟨Polynomial.X ^ n - 1, ?_, ?_⟩

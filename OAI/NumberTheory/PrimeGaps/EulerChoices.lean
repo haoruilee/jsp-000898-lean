@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.FourierNormalization
+module
 
+public import OAI.NumberTheory.PrimeGaps.FourierNormalization
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

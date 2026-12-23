@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.CumulativeProfiles
+module
 
+public import OAI.NumberTheory.PrimeGaps.CumulativeProfiles
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps
@@ -108,8 +113,8 @@ theorem tensorProfile_smooth {n m : ℕ} (f : (Fin n → ℝ) → ℝ)
     (g : (Fin m → ℝ) → ℝ) (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) :
     ContDiff ℝ ∞ (tensorProfile f g) := by
   unfold tensorProfile
-  exact (hf.comp (contDiff_pi.mpr (fun i => contDiff_apply ℝ ℝ (i.castAdd m)))).mul
-    (hg.comp (contDiff_pi.mpr (fun i => contDiff_apply ℝ ℝ (i.natAdd n))))
+  exact (hf.comp (contDiff_pi.mpr (fun i => contDiff_apply ℝ (fun _ : Fin (n + m) => ℝ) (i.castAdd m)))).mul
+    (hg.comp (contDiff_pi.mpr (fun i => contDiff_apply ℝ (fun _ : Fin (n + m) => ℝ) (i.natAdd n))))
 
 theorem tensorProfile_tsupport {n m : ℕ} {a b : ℝ}
     (f : (Fin n → ℝ) → ℝ) (g : (Fin m → ℝ) → ℝ)

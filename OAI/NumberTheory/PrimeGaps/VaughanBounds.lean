@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.VaughanIdentity
+module
 
+public import OAI.NumberTheory.PrimeGaps.VaughanIdentity
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

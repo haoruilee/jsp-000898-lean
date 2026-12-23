@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.DyadicMeans
+module
 
+public import OAI.NumberTheory.PrimeGaps.DyadicMeans
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

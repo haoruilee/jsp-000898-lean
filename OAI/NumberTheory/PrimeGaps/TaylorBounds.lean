@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.DirichletGrowth
+module
 
+public import OAI.NumberTheory.PrimeGaps.DirichletGrowth
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

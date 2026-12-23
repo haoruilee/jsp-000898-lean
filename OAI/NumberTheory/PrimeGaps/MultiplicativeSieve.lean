@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.AdditiveSieve
+module
 
+public import OAI.NumberTheory.PrimeGaps.AdditiveSieve
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

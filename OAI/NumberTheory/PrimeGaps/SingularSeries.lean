@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.MangoldtBounds
+module
 
+public import OAI.NumberTheory.PrimeGaps.MangoldtBounds
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

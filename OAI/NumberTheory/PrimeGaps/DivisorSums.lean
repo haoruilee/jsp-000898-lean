@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.Indices
+module
 
+public import OAI.NumberTheory.PrimeGaps.Indices
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

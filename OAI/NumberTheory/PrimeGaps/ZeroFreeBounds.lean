@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.SiegelBounds
+module
 
+public import OAI.NumberTheory.PrimeGaps.SiegelBounds
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps
@@ -12,7 +17,7 @@ lemma periodic_sum_norm_le_mul {f : ℕ → ℂ} {q : ℕ} {D : ℝ} (hq : 0<q) 
     (hp : ∀ n,f (q+n)=f n) (hz : ∑ n∈range q,f n=0)
     (hb : ∀ n,‖f n‖≤D) (N : ℕ) : ‖∑ n∈range N,f n‖≤q*D := by
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     by_cases hN : N<q
     · calc
         _ ≤ ∑ n∈range N,‖f n‖ := norm_sum_le _ _

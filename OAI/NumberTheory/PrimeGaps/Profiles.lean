@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.DivisorBounds
+module
 
+public import OAI.NumberTheory.PrimeGaps.DivisorBounds
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.SingularSeries
+module
 
+public import OAI.NumberTheory.PrimeGaps.SingularSeries
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.LogParameters
+module
 
+public import OAI.NumberTheory.PrimeGaps.LogParameters
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps
@@ -111,7 +116,7 @@ lemma periodic_sum_norm_le {f : ℕ → ℂ} {q : ℕ} (hq : 0 < q)
     (hp : ∀ n, f (q+n) = f n) (hz : ∑ n ∈ range q, f n = 0)
     (hb : ∀ n, ‖f n‖ ≤ 1) (N : ℕ) : ‖∑ n ∈ range N, f n‖ ≤ q := by
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     by_cases hN : N < q
     · calc
         _ ≤ ∑ n ∈ range N, ‖f n‖ := norm_sum_le _ _

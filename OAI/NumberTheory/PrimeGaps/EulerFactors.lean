@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.ZetaKernel
+module
 
+public import OAI.NumberTheory.PrimeGaps.ZetaKernel
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

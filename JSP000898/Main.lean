@@ -1,8 +1,12 @@
-import JSP000898.Defs
-import JSP000898.SignSum
-import JSP000898.RingClassGroup
-import JSP000898.HeckeDivergence
-import JSP000898.SmoothCount
+module
+
+public import JSP000898.Defs
+public import JSP000898.SignSum
+public import JSP000898.RingClassGroup
+public import JSP000898.HeckeDivergence
+public import JSP000898.SmoothCount
+public import OAI.NumberTheory.Transcendence.Arith.Prime.Summable
+
 
 /-!
 # Proof of Erdős Problem #1081 (`JSP-000898`, Odoni 1981)
@@ -17,6 +21,8 @@ Combines the four modular pillars:
 4. Pairwise intersection bound `|N_{p₁}(X) ∩ N_{p₂}(X)| = o(X / √(log X))` via Chebyshev +
    inclusion-exclusion over finitely many primes `p ≡ 3 (mod 8)`.
 -/
+
+@[expose] public section
 
 open Filter Asymptotics
 open scoped Classical Topology

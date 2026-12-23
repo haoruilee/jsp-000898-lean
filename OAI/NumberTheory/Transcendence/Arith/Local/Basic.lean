@@ -412,8 +412,9 @@ end Padic
 
 /-- For comparison with Mathlib's valuation normalization. -/
 theorem cp_norm_eq_valuation (x : ℂ_[p]) : ‖x‖ = ((Valued.v x : NNReal) : ℝ) := by
-  rw [PadicComplex.norm_eq_norm, Valuation.norm_def, PadicComplex.RankOne.hom_eq_embedding,
-    Valuation.embedding_restrict]
+  simp only [PadicComplex.norm_eq_norm, Valuation.norm_def]
+  change ((Valuation.RankOne.hom (PadicComplex.valued p).v) (Valued.v.restrict x) : ℝ) = _
+  rw [PadicComplex.RankOne.hom_eq_embedding, Valuation.embedding_restrict]
 
 /-- Comparison with Mathlib's ring of integers (`𝓞_ℂ_[p]`). -/
 theorem integers_cp : integers ℂ_[p] = 𝓞_ℂ_[p] := by

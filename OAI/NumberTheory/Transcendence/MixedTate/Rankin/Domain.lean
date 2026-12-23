@@ -7,6 +7,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.NumberTheory.ModularForms.Bounds
 public import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
+import Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup
 
 /-! # Integration, fundamental domains, and the Petersson product
 

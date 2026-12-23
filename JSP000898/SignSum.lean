@@ -1,5 +1,8 @@
-import Mathlib.GroupTheory.FiniteAbelian.Duality
-import Mathlib.RingTheory.RootsOfUnity.Complex
+module
+
+public import Mathlib.GroupTheory.FiniteAbelian.Duality
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+
 
 /-!
 # Discrete Fourier Sign-Sum Lemma in an Odd-Order Finite Abelian Group
@@ -9,6 +12,8 @@ order, there exists `M : ℕ` (depending only on `G`) such that any finite famil
 which every non-trivial character `χ : G →* ℂˣ` satisfies `χ (g i) ≠ 1` at least `M` times
 admits signs `ε : ι → ℤ` (`ε i = 1 ∨ ε i = -1`) with `∏ i, (g i) ^ (ε i) = 1`.
 -/
+
+@[expose] public section
 
 namespace JSP000898
 

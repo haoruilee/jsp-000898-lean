@@ -6,12 +6,13 @@ defaultTargets = ["JSP000898"]
 pp.unicode.fun = true
 autoImplicit = false
 relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
 warn.sorry = true
 
 [[require]]
 name = "mathlib"
-scope = "leanprover-community"
-rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "OAI"
@@ -23,3 +24,9 @@ name = "JSP000898"
 name = "verification"
 roots = ["verification.SemanticBridge"]
 globs = ["verification.SemanticBridge"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

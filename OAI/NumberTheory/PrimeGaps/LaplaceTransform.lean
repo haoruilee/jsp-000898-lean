@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.ContourIntegrals
+module
 
+public import OAI.NumberTheory.PrimeGaps.ContourIntegrals
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

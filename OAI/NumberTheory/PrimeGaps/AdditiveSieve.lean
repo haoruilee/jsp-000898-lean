@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.CharacterErrors
+module
 
+public import OAI.NumberTheory.PrimeGaps.CharacterErrors
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

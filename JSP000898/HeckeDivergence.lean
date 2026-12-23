@@ -1,9 +1,12 @@
-import OAI.NumberTheory.Transcendence.Arith.Thesis.Nonvanishing
-import OAI.NumberTheory.Transcendence.Arith.Place.Below
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.PSeries
+module
+
+public import OAI.NumberTheory.Transcendence.Arith.Thesis.Nonvanishing
+public import OAI.NumberTheory.Transcendence.Arith.Place.Below
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.PSeries
+
 
 /-!
 # Hecke Divergence and Elementary Chebyshev Exclusion Bounds
@@ -18,6 +21,8 @@ This module proves:
    squarefree `P`-smooth integers `n ≤ X` with fewer than `M` prime factors in `E` is
    `o(X / √(log X))`.
 -/
+
+@[expose] public section
 
 namespace JSP000898
 

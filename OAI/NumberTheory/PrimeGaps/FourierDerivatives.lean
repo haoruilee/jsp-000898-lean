@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.ContourSums
+module
 
+public import OAI.NumberTheory.PrimeGaps.ContourSums
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

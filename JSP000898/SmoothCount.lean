@@ -1,7 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.Main
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
-import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+module
+
+public import OAI.NumberTheory.PrimeGaps.Main
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+
 
 /-!
 # Smooth Integer Counts and Harmonic Prime Sums for `JSP-000898`
@@ -13,6 +16,8 @@ This module proves:
 3. `exists_smooth_lower_bound_divergent`: a lower bound `c(p) * (X / √(log X))` on squarefree
    `SpSet p`-smooth integers in `(1, X]` with `∑_{p ≡ 3 (mod 8), p ≥ 11} c(p) = +∞`.
 -/
+
+@[expose] public section
 
 namespace JSP000898
 

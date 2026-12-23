@@ -1,9 +1,12 @@
-import Mathlib.Data.Nat.PrimeFin
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Data.Set.Card
-import Mathlib.Analysis.Asymptotics.Defs
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Data.Nat.PrimeFin
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Data.Set.Card
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
 
 /-!
 # Definitions for Erdős Problem #1081 (`JSP-000898`)
@@ -11,6 +14,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 Exact statement definitions matching `FormalConjectures/ErdosProblems/1081.lean`
 and `FormalConjecturesForMathlib/Data/Nat/Full.lean`.
 -/
+
+@[expose] public section
 
 namespace Nat
 

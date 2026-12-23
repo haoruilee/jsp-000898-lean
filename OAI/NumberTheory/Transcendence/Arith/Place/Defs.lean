@@ -4,6 +4,7 @@ public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
 public import Mathlib.Analysis.Normed.Field.WithAbs
+import all Mathlib.Analysis.Normed.Field.WithAbs
 public import Mathlib.Analysis.Normed.Field.Instances
 public import Mathlib.Analysis.Normed.Module.Completion
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -82,13 +83,11 @@ def f : ℕ := v.asIdeal.inertiaDeg ℤ
 
 def deg : ℕ := v.e * v.f
 
-lemma e_pos : 0 < v.e := by
-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
-  exact Ideal.ramificationIdx_pos ..
+lemma e_pos : 0 < v.e :=
+  Ideal.ramificationIdx_pos ..
 
-lemma f_pos : 0 < v.f := by
-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
-  exact Ideal.inertiaDeg_pos ..
+lemma f_pos : 0 < v.f :=
+  Ideal.inertiaDeg_pos ..
 
 lemma deg_pos : 0 < v.deg := Nat.mul_pos v.e_pos v.f_pos
 
@@ -316,8 +315,9 @@ instance : CompleteSpace v.Completion :=
   UniformSpace.Completion.norm_coe (WithAbs.toAbs v.abv x)
 
 lemma denseRange_algebraMap : DenseRange (algebraMap K v.Completion) := by
-  let e : v.abv.Completion ≃ᵢ v.Completion :=
-    ⟨v.completionEquiv.symm.toEquiv, Isometry.of_dist_eq fun _ _ => rfl⟩
+  let e : UniformSpace.Completion (WithAbs v.abv) ≃ᵢ v.Completion :=
+    ⟨(AbsoluteValue.Completion.equiv v.abv).symm.toEquiv.trans v.completionEquiv.symm.toEquiv,
+      Isometry.of_dist_eq fun _ _ => rfl⟩
   have h := e.surjective.denseRange.comp UniformSpace.Completion.denseRange_coe e.continuous
   intro x
   apply closure_mono _ (h x)
@@ -357,10 +357,12 @@ lemma isometry_comp_withAbs :
 /-- Extend a norm-preserving embedding to completion. -/
 def extend : v.Completion →+* F :=
   (UniformSpace.Completion.extensionHom (f.comp (WithAbs.equiv v.abv).toRingHom)
-    (v.isometry_comp_withAbs f hf).continuous).comp v.completionEquiv.toRingHom
+    (v.isometry_comp_withAbs f hf).continuous).comp
+    ((AbsoluteValue.Completion.equiv v.abv).toRingHom.comp v.completionEquiv.toRingHom)
 
 lemma extend_isometry : Isometry (v.extend f hf) :=
-  (v.isometry_comp_withAbs f hf).completion_extension.comp v.completionEquiv_isometry
+  ((v.isometry_comp_withAbs f hf).completion_extension.comp
+    (Isometry.of_dist_eq fun _ _ => rfl)).comp v.completionEquiv_isometry
 
 @[simp] lemma extend_apply (x : K) :
     v.extend f hf (algebraMap K v.Completion x) = f x :=

@@ -59,7 +59,7 @@ lemma valToReal_strictMono : StrictMono v.valToReal :=
 private lemma toNNReal_exp {b : ℝ≥0} (hb : b ≠ 0) (n : ℤ) :
     (WithZeroMulInt.toNNReal hb (exp n) : ℝ) = (b : ℝ) ^ n := by
   rw [WithZeroMulInt.toNNReal_neg_apply _ (by simp), NNReal.coe_zpow]
-  simp [WithZero.exp]
+  simp [WithZero.exp, WithZero.log]
 
 @[simp] lemma valToReal_zero : v.valToReal 0 = 0 := rfl
 

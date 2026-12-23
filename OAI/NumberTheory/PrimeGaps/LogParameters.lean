@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.ConductorBounds
+module
 
+public import OAI.NumberTheory.PrimeGaps.ConductorBounds
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

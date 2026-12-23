@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.RieszBounds
+module
 
+public import OAI.NumberTheory.PrimeGaps.RieszBounds
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

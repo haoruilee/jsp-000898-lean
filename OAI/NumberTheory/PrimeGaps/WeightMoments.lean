@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.PatternMoments
+module
 
+public import OAI.NumberTheory.PrimeGaps.PatternMoments
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

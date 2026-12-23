@@ -13,7 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import JSP000898
+module
+
+public import JSP000898
+
 
 /-!
 # Independent Pure-Mathlib Semantic Bridge for JSP-000898 (Erdős Problem #1081 / Odoni 1981)
@@ -29,6 +32,8 @@ Verifies that the main theorem `Erdos1081.erdos_1081` implies the exact textbook
 - `A(x)` is `{n : ℕ | 0 < n ∧ (n : ℝ) ≤ x ∧ ...}.ncard`.
 - There is no `c > 0` such that `(fun x : ℝ ↦ (A x : ℝ)) ~[atTop] fun x ↦ c * x / Real.sqrt (Real.log x)`.
 -/
+
+@[expose] public section
 
 namespace JSP000898Audit
 

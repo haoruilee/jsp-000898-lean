@@ -1,5 +1,6 @@
 module
 
+import all Mathlib.Analysis.Normed.Field.WithAbs
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 

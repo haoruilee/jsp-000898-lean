@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.DetectorMoments
+module
 
+public import OAI.NumberTheory.PrimeGaps.DetectorMoments
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

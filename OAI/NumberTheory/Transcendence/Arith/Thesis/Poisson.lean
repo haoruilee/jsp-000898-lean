@@ -62,6 +62,7 @@ lemma psi_nondegenerate (a : K) (ha : a ≠ 0) :
 
 def traceSum (f : Tests K) : ℂ := ∑' x : K, tensor f (algebraMap K (Adele K) x)
 
+set_option synthInstance.maxHeartbeats 80000 in
 lemma traceSum_hat {s : Set (Adele K)}
     (hs : IsAddFundamentalDomain (Adele.principal K) s (Adele.dx K))
     (hvol : Adele.dx K s ≠ ⊤) {f : Tests K} (hf : Test f) :

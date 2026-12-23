@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.LaplaceTransform
+module
 
+public import OAI.NumberTheory.PrimeGaps.LaplaceTransform
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps

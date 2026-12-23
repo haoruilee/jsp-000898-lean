@@ -1,5 +1,10 @@
-import OAI.NumberTheory.PrimeGaps.BoxMeans
+module
 
+public import OAI.NumberTheory.PrimeGaps.BoxMeans
+
+
+
+@[expose] public section
 namespace OAI
 
 namespace LargePrimeGaps
