@@ -41,14 +41,39 @@ sources:
   type: repository
   location: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
   relationship: background
-  note: Minimal 99-file unmodified Apache-2.0 OAI.* transitive slice (Tate's Thesis Hecke L-function
-    continuation/nonvanishing, Siegel-Walfisz, and Siegel's quadratic L(1, chi) lower bound).
+  note: Minimal 99-file Apache-2.0 OAI.* transitive slice (Tate's Thesis Hecke L-function
+    continuation/nonvanishing, Siegel-Walfisz, and Siegel's quadratic L(1, chi) lower bound),
+    adapted on this branch only for Lean v4.36.0 module-system compatibility.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: matches problem definitions and theorem statement
+  note: Reproduces Nat.Full, Nat.Powerful, Erdos1081.IsSumOfTwoSquarefull, Erdos1081.A,
+    Erdos1081.isSumOfTwoSquarefull_two, and Erdos1081.erdos_1081 verbatim from
+    FormalConjectures/ErdosProblems/1081.lean and FormalConjecturesForMathlib/Data/Nat/Full.lean
+    for semantic fidelity; Challenge.lean and Solution.lean unfold them to pure Mathlib.
+- id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
+  relationship: reuses vendored analytic number theory library slice
+  note: Reuses a minimal 99-file Apache-2.0 OAI.* transitive dependency slice under OAI/
+    providing Tate's Thesis analytic continuation and nonvanishing of Hecke L-functions
+    (OAI.NumberTheory.Transcendence.Arith.Thesis.Nonvanishing), Siegel-Walfisz
+    (OAI.LargePrimeGaps.siegelWalfisz), and Siegel's lower bound on quadratic Dirichlet
+    L-functions (OAI.LargePrimeGaps.quadratic_siegel), ported on palomar-v4.36.0 with Lean
+    v4.36.0 module headers.
 status:
   scope: 'Complete Lean 4 proof of Erdős Problem #1081 matching FormalConjectures/ErdosProblems/1081.lean
-    and FormalConjecturesForMathlib/Data/Nat/Full.lean verbatim, plus a pure-Mathlib semantic bridge.'
+    and FormalConjecturesForMathlib/Data/Nat/Full.lean verbatim, plus a pure-Mathlib semantic bridge
+    and Challenge/Solution comparator pair on branch palomar-v4.36.0.'
   proof_commit: f092611c57d130719d4a413f026fa940ae7f6f64
-  toolchain: leanprover/lean4:v4.34.1
+  proof_commit_note: 'Archived pre-submission audit (verification/lean-verify-report.md) covered main
+    Proof Commit A f092611c57d130719d4a413f026fa940ae7f6f64 (v1.0.0-proof, Lean v4.34.1, Mathlib
+    d13f23b723b8a846827a245b89c10fc7d3f11612). This palomar-v4.36.0 branch ports that commit to
+    Lean v4.36.0 (Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with module headers and
+    pure-Mathlib Challenge.lean/Solution.lean targets.'
+  toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
   target_theorems:
+  - JSP000898Palomar.ambient_erdos_1081_pure_mathlib
+  - JSP000898Palomar.ambient_isSumOfTwoSquarefull_two
   - Erdos1081.erdos_1081
   - Erdos1081.isSumOfTwoSquarefull_two
   - JSP000898.erdos_1081
@@ -67,5 +92,7 @@ automation:
     prompting_notes: Directed, reviewed, and verified by @haoruilee; all target and bridge theorems are
       kernel-checked with zero sorry, zero custom axioms, and zero native_decide.
 review:
-  status: Pre-submission mechanical verification completed (lean-verify audit.py, --trust=0, leanchecker,
-    standard axioms only); independent maintainer review pending.
+  status: 'Pre-submission audit (verification/lean-verify-report.md) verified main Proof Commit A
+    f092611c57d130719d4a413f026fa940ae7f6f64 (v1.0.0-proof, Lean v4.34.1); this palomar-v4.36.0
+    branch is the Lean v4.36.0 module-system port submitted for Palomar verification (independent
+    maintainer review pending).'

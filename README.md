@@ -42,15 +42,18 @@ The proof is organized into six clean, self-contained modules under `JSP000898/`
 
 ## Build & Verification
 
-- **Toolchain**: `leanprover/lean4:v4.34.1`
-- **Dependencies**: Mathlib (`d13f23b723b8a846827a245b89c10fc7d3f11612`) and a minimal 99-file Apache-2.0 library slice of `openai/math` (`OAI/`, commit `25d68c071b4859f800ddbe07a3d51f37830104d2`). See [`THIRD_PARTY.md`](THIRD_PARTY.md) for full attribution.
+This `palomar-v4.36.0` branch ports immutable Proof Commit A (`f092611c57d130719d4a413f026fa940ae7f6f64` on `main`, release `v1.0.0-proof`, Lean `v4.34.1` / Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`) to the Lean `v4.36.0` `module` system with a pure-Mathlib `Challenge.lean`/`Solution.lean` comparator surface (`comparator.json`).
+
+- **Toolchain**: `leanprover/lean4:v4.36.0`
+- **Dependencies**: Mathlib (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, pinned in `lake-manifest.json` with `rev = "v4.36.0"` in `lakefile.toml`) and a minimal 99-file Apache-2.0 library slice of `openai/math` (`OAI/`, sourced from commit `25d68c071b4859f800ddbe07a3d51f37830104d2` and updated for Lean `v4.36.0` `module` compatibility). See [`THIRD_PARTY.md`](THIRD_PARTY.md) for full attribution.
+- **Pre-submission audit note**: [`verification/lean-verify-report.md`](verification/lean-verify-report.md) records the archived pre-submission audit of `main` Proof Commit A (`f092611c57d130719d4a413f026fa940ae7f6f64`, `v4.34.1`), whereas this branch targets `JSP000898Palomar.ambient_erdos_1081_pure_mathlib` and `JSP000898Palomar.ambient_isSumOfTwoSquarefull_two` on Lean `v4.36.0`.
 
 ```bash
-lake build JSP000898
-lake env lean --trust=0 -DwarningAsError=true JSP000898.lean
+lake build JSP000898 Challenge Solution verification.SemanticBridge
+lake env lean --trust=0 -DwarningAsError=true JSP000898.lean Solution.lean verification/SemanticBridge.lean
 ```
 
-`#print axioms Erdos1081.erdos_1081` reports strictly standard Lean axioms: `[propext, Classical.choice, Quot.sound]`.
+`#print axioms Erdos1081.erdos_1081` (and both `JSP000898Palomar.*` theorems) report strictly standard Lean axioms: `[propext, Classical.choice, Quot.sound]`.
 
 ## Attribution
 
